@@ -1,0 +1,43 @@
+FUNCTION find_exit(maze):
+    FOR each cell on the outer border of the maze:
+        IF the cell is a path (false):
+            RETURN that cell
+    RETURN none
+
+
+FUNCTION solve(maze, start, goal):
+    distance[start] = 0
+    previous = empty map
+    heap = [(0, start)]
+
+    WHILE heap is not empty:
+        take the cell with the smallest distance out of the heap
+
+        IF cell is the goal:
+            STOP searching
+
+        IF this entry is older than the best known distance for the cell:
+            SKIP it
+
+        FOR each neighbour (down, up, right, left):
+            IF neighbour is inside the maze AND is not a wall:
+                new_distance = distance of cell + 1
+
+                IF new_distance is better than the known distance of neighbour
+                   (or neighbour has no distance yet):
+                    distance[neighbour] = new_distance
+                    previous[neighbour] = cell
+                    put (new_distance, neighbour) in the heap
+
+    # build the path
+    path = [goal]
+    WHILE last cell of path is not start:
+        add previous[last cell of path] to path
+
+    RETURN path reversed (start to goal)
+
+
+MAIN:
+    maze, start = make_maze(...)
+    goal = find_exit(maze)
+    path = solve(maze, start, goal)
