@@ -1,5 +1,5 @@
-dist = {} 	# shortest path to each node
-graph = {}
+
+graph = {}	# dictionary with nodes as keys and dictionarys with values with their keys the neighbouring nodes and values the distance to that node
 prev = {(x1, y1) : (x2, y2)} 	# stores the fastest node to current node
 directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
 
@@ -34,6 +34,27 @@ for x, y in graph: 	# run for each key
 					cur_x, cur_y = step_x, step_y
 					distance += 1
 					break
-		
-			
+
+# perform dijkstra on the graph
+import heapq
+
+# here u is the base node and 
+def dijkstra(graph, start, exit):
+	dist = {node: float('inf' for node in graph} 	# let every node have infinite distance from the start node
+	prev = {node: None for node in graph}		# no node has a possible path to it
 	
+	dist[start] = 0		# only node with a real distance
+	Q = [(0, start)]	# start of the priority queue
+	while True:
+		current_dist, u = heapq.heappop(Q)
+
+		if u == exit:
+			break
+
+		if current_dist > dist[u]:	# only change distance and thus continue if we have a shorter path possible
+			continue
+		
+		for v, gewicht in graph[u].items:
+			
+
+			
