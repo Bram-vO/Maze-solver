@@ -1,0 +1,39 @@
+dist = {} 	# shortest path to each node
+graph = {}
+prev = {(x1, y1) : (x2, y2)} 	# stores the fastest node to current node
+directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+
+# find the nodes
+for x, y in maze:
+	if neighbours.count < 2 type=False:
+		Q.update({(x, y) : infinity})
+		graph[(x,y)] = {}
+
+# find the distances between nodes
+for x, y in graph: 	# run for each key
+	for i in range(len(directions)):
+		dx, dy = directions[i]
+		cur_x, cur_y = x + dx, y + dy
+
+		# if there is instantly a wall in this direction, skip this direction
+		if not maze[cur_x, cur_y] == True
+			continue
+
+		distance = 1
+		prev_x, prev_y = x, y
+
+		while True:
+			if (cur_x, cur_y) in graph:
+				graph[(x, y)][(cur_x, cur_y)] = distance
+				break
+			
+			for step_x, step_y in directions:
+				step_x, step_y = step_x + cur_x, step_y + cur_y
+				if maze[step_x, step_y] == False and step_x, step_y != prev_x, prev_y:
+					prev_x, prev_y = cur_x, cur_y
+					cur_x, cur_y = step_x, step_y
+					distance += 1
+					break
+		
+			
+	
