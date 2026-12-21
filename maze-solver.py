@@ -6,7 +6,7 @@ dist = {} 	# shortest path to each node
 graph = {}
 prev = {} 	# stores the fastest node to current node
 directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-size = 501
+size = 101
 maze, start = make_maze(n=size, seed = 22345)
 
 def count_open_neighbor(maze, x, y):
@@ -41,7 +41,7 @@ def dead_end_filling(maze,size):
 
 #maze = dead_end_filling(maze, size)
 
-end_pos = [0, 0] # temporary
+end_pos = [100, 22] # temporary
 
 
 
